@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cotización Especial - Mendoza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --green:#5E8E2E;
+      --yellow:#F2C300;
+      --black:#101010;
+      --soft:#f7f5ef;
+      --white:#ffffff;
+      --muted:#6b6b6b;
+      --shadow:0 18px 45px rgba(0,0,0,.12);
+      --radius:28px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:'Poppins',sans-serif;
+      background:var(--soft);
+      color:var(--black);
+      line-height:1.6;
+    }
+    .hero{
+      position:relative;
+      min-height:88vh;
+      overflow:hidden;
+      color:white;
+      display:flex;
+      align-items:flex-end;
+      justify-content:flex-end;
+      padding:70px;
+    }
+    .hero-slide{
+      position:absolute;
+      inset:0;
+      background-size:cover;
+      background-position:center;
+      opacity:0;
+      transform:scale(1.04);
+      transition:opacity 1.2s ease, transform 4s ease;
+    }
+    .hero-slide.active{opacity:1;transform:scale(1)}
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(110deg,rgba(0,0,0,.55),rgba(0,0,0,.15),rgba(0,0,0,.55));
+      z-index:1;
+    }
+    .logo{
+      position:absolute;
+      top:38px;
+      left:55px;
+      z-index:3;
+      width:104px;
+      height:104px;
+      object-fit:contain;
+      filter:drop-shadow(0 8px 18px rgba(0,0,0,.28));
+    }
+    .hero-content{
+      position:relative;
+      z-index:3;
+      max-width:760px;
+      text-align:right;
+    }
+    .eyebrow{
+      display:inline-block;
+      background:rgba(242,195,0,.95);
+      color:#111;
+      font-weight:800;
+      letter-spacing:.13em;
+      font-size:14px;
+      padding:11px 18px;
+      border-radius:999px;
+      margin-bottom:18px;
+    }
+    h1{
+      font-size:72px;
+      line-height:.95;
+      letter-spacing:-2px;
+      text-transform:uppercase;
+      margin-bottom:18px;
+    }
+    .hero-content p{font-size:20px;color:rgba(255,255,255,.9)}
+    .hero-arrows{position:absolute;z-index:4;inset:0;pointer-events:none}
+    .hero-btn{
+      pointer-events:auto;
+      position:absolute;
+      top:50%;
+      transform:translateY(-50%);
+      width:52px;height:52px;
+      border:none;border-radius:50%;
+      background:rgba(255,255,255,.22);
+      color:white;font-size:30px;cursor:pointer;
+      backdrop-filter:blur(8px);
+    }
+    .hero-btn.prev{left:35px}.hero-btn.next{right:35px}
+    .intro{
+      max-width:1180px;
+      margin:-55px auto 50px;
+      position:relative;
+      z-index:5;
+      background:white;
+      border-radius:var(--radius);
+      padding:36px 44px;
+      box-shadow:var(--shadow);
+      display:grid;
+      grid-template-columns:1.2fr .8fr;
+      gap:36px;
+      align-items:center;
+    }
+    .intro h2{font-size:38px;color:var(--green);line-height:1.05;margin-bottom:12px}
+    .intro p{color:var(--muted);font-size:17px}
+    .intro-badge{
+      justify-self:end;
+      background:#111;
+      color:white;
+      padding:24px 28px;
+      border-radius:24px;
+      min-width:290px;
+    }
+    .intro-badge span{display:block;color:var(--yellow);font-weight:700;margin-bottom:4px}
+    .container{max-width:1180px;margin:0 auto;padding:0 0 70px}
+    .day-card{
+      background:white;
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      margin-bottom:42px;
+      display:grid;
+      grid-template-columns:48% 52%;
+      min-height:520px;
+    }
+    .day-card:nth-child(even){grid-template-columns:52% 48%}
+    .day-card:nth-child(even) .media{order:2}
+    .media{position:relative;min-height:520px;background:#ddd;overflow:hidden}
+    .carousel-track{display:flex;width:100%;height:100%;transition:transform .55s ease}
+    .carousel-track img{min-width:100%;height:100%;object-fit:cover;display:block}
+    .carousel-btn{
+      position:absolute;top:50%;transform:translateY(-50%);
+      width:48px;height:48px;border:none;border-radius:50%;
+      background:rgba(255,255,255,.82);color:#111;font-size:28px;cursor:pointer;
+      box-shadow:0 8px 22px rgba(0,0,0,.18);
+      z-index:4;
+    }
+    .carousel-btn.prev{left:18px}.carousel-btn.next{right:18px}
+    .dots{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:4}
+    .dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.55)}
+    .dot.active{background:var(--yellow);width:24px;border-radius:999px}
+    .content{padding:46px 48px;display:flex;flex-direction:column;justify-content:center}
+    .day-label{font-size:15px;font-weight:800;letter-spacing:.14em;color:var(--green);text-transform:uppercase;margin-bottom:12px}
+    .content h3{font-size:34px;line-height:1.12;margin-bottom:18px;color:#111}
+    .desc{font-size:16.5px;color:var(--muted);margin-bottom:28px}
+    .service{border-top:1px solid #eee;padding-top:20px;margin-top:6px}
+    .service + .service{margin-top:22px}
+    .service-title{font-size:20px;font-weight:800;color:#111;margin-bottom:12px}
+    .prices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .price-box{border:1px solid #e8e8e8;border-radius:18px;padding:15px 16px;background:#fbfbfb}
+    .price-box small{display:block;color:var(--muted);font-weight:600;margin-bottom:3px}
+    .price-box strong{font-size:19px;color:var(--green)}
+    .footer{max-width:1180px;margin:0 auto 70px;background:#101010;color:white;border-radius:var(--radius);padding:42px 48px;display:grid;grid-template-columns:1fr 1fr;gap:35px;box-shadow:var(--shadow)}
+    .footer h4{font-size:24px;margin-bottom:14px;color:var(--yellow)}
+    .footer ul{list-style:none}.footer li{margin:10px 0;color:rgba(255,255,255,.86)}
+    .footer a{color:white;text-decoration:underline;text-underline-offset:4px}
+    @media(max-width:900px){
+      .hero{min-height:70vh;padding:35px 22px}.logo{left:22px;top:22px;width:78px;height:78px}h1{font-size:43px}.hero-content p{font-size:16px}.hero-btn{display:none}
+      .intro{grid-template-columns:1fr;margin:-36px 18px 34px;padding:28px}.intro-badge{justify-self:stretch}.container{padding:0 18px 45px}.day-card,.day-card:nth-child(even){grid-template-columns:1fr}.day-card:nth-child(even) .media{order:0}.media{min-height:330px}.content{padding:32px 26px}.content h3{font-size:28px}.prices{grid-template-columns:1fr}.carousel-btn{display:none}.footer{grid-template-columns:1fr;margin:0 18px 40px;padding:32px 26px}
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-slide active" style="background-image:url('https://lh3.googleusercontent.com/pw/AP1GczMuhWB-va7pqNsTcwdr2tJPonqiuWZMs4v63mjowq0v8twTRxIdOBx3ySYifcRDXORUXjvYPQ30RxDerqLk8w9PsVnRGBtXE2axORU6oX_5T7y68bZz1rGEDeoxvq24AzTYifw0F1FeEWGgCzVnnlw-=w1416-h945-s-no-gm?authuser=0')"></div>
+    <div class="hero-slide" style="background-image:url('https://blog.winesofargentina.com/wp-content/uploads/2022/12/PORTADA-MTW-LAGARDE-1024x427.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2d/93/e2/12/caption.jpg?w=900&h=500&s=1')"></div>
+    <div class="hero-slide" style="background-image:url('https://durigutti.com/wp-content/uploads/2024/04/DFW_5Suelos_07.jpg')"></div>
+    <img class="logo" src="https://lh3.googleusercontent.com/pw/AP1GczNshhhdtm5N18SH0-yu2wGMLV9vyxwgAFDaf51S89QYbpv_jpXrNHMHEjaIZ9W71AQp_5eQHoPd766roPcNVUEXEfF2rv0RsV7o-2FeTx9me-w5mX8DMzFtL4YOaa8GTk4YcmHHw6nGbHMjJAkxYwFo=w500-h500-s-no-gm?authuser=0" alt="Logo Aymara">
+    <div class="hero-content">
+      <span class="eyebrow">COTIZACIÓN ESPECIAL</span>
+      <h1>Tour en Mendoza</h1>
+      <p>Vinos, alta gastronomía y experiencias premium en bodegas icónicas.</p>
+    </div>
+    <div class="hero-arrows">
+      <button class="hero-btn prev" onclick="moveHero(-1)">‹</button>
+      <button class="hero-btn next" onclick="moveHero(1)">›</button>
+    </div>
+  </header>
+
+  <section class="intro">
+    <div>
+      <h2>Experiencia premium en Mendoza</h2>
+      <p>Programa de 4 días con traslados, cena de pasos con maridaje y recorridos gastronómicos por bodegas seleccionadas.</p>
+    </div>
+    <div class="intro-badge">
+      <span>Modalidades de tarifa</span>
+      Base doble y base cuádruple por persona
+    </div>
+  </section>
+
+  <main class="container">
+    <article class="day-card">
+      <div class="media carousel" data-carousel>
+        <div class="carousel-track">
+          <img src="https://lh3.googleusercontent.com/pw/AP1GczN7zQH71plHTXbmgZhsq2gbWgVRPn-6sRKrTp-RQ_x8MwrdULh5YDhRmtNNOFlt9f35Pf4qRezVxggymU_SjGHqlFg_cJ-qr9H2Cw1j_AdLvG6JUaYCk-kA1oH1W0fgNgtxTBbwtxl3GRfo7tiYdu5L=w1260-h945-s-no-gm?authuser=0" alt="Traslado en Mendoza">
+          <img src="https://lh3.googleusercontent.com/pw/AP1GczO3-6O9__b5lIqdkwXebqhN07_5NCXpLSG06oleTUVnx0O3WTmIBSARIGXJHfu6NXiCEbdJQ7j603TAR_7Dt9DO8qS-WrVc4leFiJm-140eZF9RnDeXiZYrq_fM4cKK_K3S8sBSsilp5DEnKTZRLZOi=w1280-h720-s-no-gm?authuser=0" alt="El Enemigo">
+          <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/28/b9/d6/e1/cava-casa-vigil.jpg?w=900&h=500&s=1" alt="Casa Vigil cava">
+        </div>
+        <button class="carousel-btn prev">‹</button><button class="carousel-btn next">›</button><div class="dots"></div>
+      </div>
+      <div class="content">
+        <div class="day-label">Día 1</div>
+        <h3>Llegada a Mendoza & Experiencia Gastronómica</h3>
+        <p class="desc">Recepción en el aeropuerto y traslado al hotel. Por la noche, experiencia gastronómica de alto nivel en una de las bodegas más icónicas de Mendoza.</p>
+        <div class="service"><div class="service-title">Traslado In</div><div class="prices"><div class="price-box"><small>Base doble</small><strong>USD 15 x persona</strong></div><div class="price-box"><small>Base cuádruple</small><strong>USD 15 x persona</strong></div></div></div>
+        <div class="service"><div class="service-title">Cena 10 pasos en El Enemigo con maridaje</div><div class="prices"><div class="price-box"><small>Base doble</small><strong>USD 265 x persona</strong></div><div class="price-box"><small>Base cuádruple</small><strong>USD 262 x persona</strong></div></div></div>
+      </div>
+    </article>
+
+    <article class="day-card">
+      <div class="media carousel" data-carousel>
+        <div class="carousel-track">
+          <img src="https://sakwinetravel.com/wp-content/uploads/2021/04/lagarde-mendoza-001-801x563-1.webp" alt="Lagarde Mendoza">
+          <img src="https://blog.winesofargentina.com/wp-content/uploads/2022/12/PORTADA-MTW-LAGARDE-1024x427.jpg" alt="Lagarde viñedos">
+          <img src="https://lagarde.com.ar/wp-content/uploads/2025/06/zonda-new-bg.webp" alt="Zonda Lagarde">
+          <img src="https://images.trvl-media.com/place/6096738/eee4db91-b59b-47fd-9a65-913f770df23d.jpg" alt="Bodega Lagarde">
+        </div>
+        <button class="carousel-btn prev">‹</button><button class="carousel-btn next">›</button><div class="dots"></div>
+      </div>
+      <div class="content">
+        <div class="day-label">Día 2</div>
+        <h3>Luján de Cuyo: Bodega & Alta Gastronomía</h3>
+        <p class="desc">Día dedicado a una experiencia completa en bodega, combinando vinos, gastronomía y entorno natural.</p>
+        <div class="service"><div class="service-title">Visita y degustación en Lagarde + Almuerzo en Zonda</div><div class="prices"><div class="price-box"><small>Base doble</small><strong>USD 160 x persona</strong></div><div class="price-box"><small>Base cuádruple</small><strong>USD 152 x persona</strong></div></div></div>
+      </div>
+    </article>
+
+    <article class="day-card">
+      <div class="media carousel" data-carousel>
+        <div class="carousel-track">
+          <img src="https://vinosypasiones.com/wp-content/uploads/2022/07/rucamalen.png" alt="Ruca Malen">
+          <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2d/93/e2/12/caption.jpg?w=900&h=500&s=1" alt="Ruca Malen gastronomía">
+          <img src="https://9d0fdf44.delivery.rocketcdn.me/wp-content/uploads/2023/08/4f-Ruca-Malen-300x200.jpg" alt="Ruca Malen vinos">
+          <img src="https://www.clarin.com/2011/06/29/rkxg6g0CQl_1256x620.jpg" alt="Ruca Malen restaurante">
+          <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/29/17/ae/cf/5-suelos-cocina-de-finca.jpg?w=900&h=500&s=1" alt="Durigutti 5 Suelos">
+          <img src="https://durigutti.com/wp-content/uploads/2022/04/bg_visitas_gal_5suelos_01.jpg" alt="Durigutti bodega">
+          <img src="https://lujandecuyo.tur.ar/wp-content/uploads/durigutti-bodega-600.webp" alt="Durigutti Luján de Cuyo">
+          <img src="https://durigutti.com/wp-content/uploads/2024/04/DFW_5Suelos_07.jpg" alt="Durigutti cocina de finca">
+        </div>
+        <button class="carousel-btn prev">‹</button><button class="carousel-btn next">›</button><div class="dots"></div>
+      </div>
+      <div class="content">
+        <div class="day-label">Día 3</div>
+        <h3>Experiencia en Bodegas de Prestigio</h3>
+        <p class="desc">Recorrido por bodegas emblemáticas de Mendoza con propuestas gastronómicas de primer nivel.</p>
+        <div class="service"><div class="service-title">Visita y degustación en Ruca Malen + Almuerzo en Ruca Malen</div><div class="prices"><div class="price-box"><small>Base doble</small><strong>USD 265 x persona</strong></div><div class="price-box"><small>Base cuádruple</small><strong>USD 260 x persona</strong></div></div></div>
+        <div class="service"><div class="service-title">Visita y degustación en Durigutti + Almuerzo en Durigutti</div><div class="prices"><div class="price-box"><small>Base doble</small><strong>USD 250 x persona</strong></div><div class="price-box"><small>Base cuádruple</small><strong>USD 190 x persona</strong></div></div></div>
+      </div>
+    </article>
+
+    <article class="day-card">
+      <div class="media carousel" data-carousel>
+        <div class="carousel-track">
+          <img src="https://lh3.googleusercontent.com/pw/AP1GczOfqzC7_nQ0XPrNL9lsC7jXBnOFKfHlZ0PgLYFHgwUG6Q8reA81RkPMpTh6v_4kjYLUvtpyBy5HxxKtPhlthZPG9KY1lOKV1mtkX1kFPIWrZs3LnPLLd4nNCdyJPiYzml5MI0Db7BGX5vVNOOJuAp8e=w1920-h864-s-no-gm?authuser=0" alt="Traslado salida">
+          <img src="https://infonegocios.info/content/images/2022/07/21/156454/aeropuerto-mendoza-800x453.png" alt="Aeropuerto Mendoza">
+        </div>
+        <button class="carousel-btn prev">‹</button><button class="carousel-btn next">›</button><div class="dots"></div>
+      </div>
+      <div class="content">
+        <div class="day-label">Día 4</div>
+        <h3>Salida</h3>
+        <p class="desc">Traslado desde el hotel hacia el aeropuerto.</p>
+        <div class="service"><div class="service-title">Traslado Out</div><div class="prices"><div class="price-box"><small>Base doble</small><strong>USD 15 x persona</strong></div><div class="price-box"><small>Base cuádruple</small><strong>USD 15 x persona</strong></div></div></div>
+      </div>
+    </article>
+  </main>
+
+  <section class="footer">
+    <div><h4>💳 Formas de pago</h4><ul><li>PIX</li><li>Link de pago con tarjeta de crédito con recargo 5%</li></ul></div>
+    <div><h4>📄 Políticas de cancelación</h4><p>Ver condiciones aquí:<br><a href="https://aymaramendoza.com.ar/condiciones/" target="_blank">https://aymaramendoza.com.ar/condiciones/</a></p></div>
+  </section>
+
+  <script>
+    const heroSlides = document.querySelectorAll('.hero-slide');
+    let heroIndex = 0;
+    function showHero(index){
+      heroSlides[heroIndex].classList.remove('active');
+      heroIndex = (index + heroSlides.length) % heroSlides.length;
+      heroSlides[heroIndex].classList.add('active');
+    }
+    function moveHero(step){showHero(heroIndex + step)}
+    setInterval(() => moveHero(1), 3000);
+
+    document.querySelectorAll('[data-carousel]').forEach((carousel) => {
+      const track = carousel.querySelector('.carousel-track');
+      const slides = Array.from(track.children);
+      const prev = carousel.querySelector('.prev');
+      const next = carousel.querySelector('.next');
+      const dotsWrap = carousel.querySelector('.dots');
+      let index = 0;
+      slides.forEach((_, i) => {
+        const dot = document.createElement('span');
+        dot.className = 'dot' + (i === 0 ? ' active' : '');
+        dot.addEventListener('click', () => goTo(i));
+        dotsWrap.appendChild(dot);
+      });
+      const dots = dotsWrap.querySelectorAll('.dot');
+      function goTo(i){
+        index = (i + slides.length) % slides.length;
+        track.style.transform = `translateX(-${index * 100}%)`;
+        dots.forEach(d => d.classList.remove('active'));
+        dots[index].classList.add('active');
+      }
+      prev.addEventListener('click', () => goTo(index - 1));
+      next.addEventListener('click', () => goTo(index + 1));
+      let startX = 0;
+      carousel.addEventListener('touchstart', e => startX = e.touches[0].clientX, {passive:true});
+      carousel.addEventListener('touchend', e => {
+        const endX = e.changedTouches[0].clientX;
+        if(startX - endX > 45) goTo(index + 1);
+        if(endX - startX > 45) goTo(index - 1);
+      }, {passive:true});
+    });
+  </script>
+</body>
+</html>
+
